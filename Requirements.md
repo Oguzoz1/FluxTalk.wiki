@@ -17,6 +17,23 @@ The requirements in this document have been prepared using the [Easy Approach to
 4. **Rate Limiting:**  
    - When a client makes requests, then the server shall enforce rate limiting to restrict the number of requests a client can make within a specific timeframe.
 
+## Client Auto-Update Requirements
+
+1. **Version Check:**
+   - When the client is initialized, then the client shall send its current version to the server before accepting any other requests. If the client version does not match the server version, then the client shall disconnect.
+
+2. **File List Distribution:**
+   - When the client requests the current build, then the server shall provide a list of files for the current build version.
+
+3. **File Comparison:**
+   - When the client receives the file list from the server, then the client shall compare its local file list against the server's file list to identify any differences.
+
+4. **File Download:**
+   - If the local files differ from the server files, then the client shall download the different or missing files from the server.
+
+5. **Post-Update Verification:**
+   - When the client has downloaded the necessary files, then the client shall re-compare the file list and version to ensure the update was successful.
+
 ## Notification Requirements
 
 1. **Sound Notification:**  
@@ -42,3 +59,12 @@ The requirements in this document have been prepared using the [Easy Approach to
 
 3. **Secure Libraries/Services:**  
    - Where encryption and authentication are required, then the server shall utilize existing libraries or services to ensure compliance with security best practices.
+
+## Client Auto-Update Requirements
+
+1. **Data Integrity:**
+   - Where files are downloaded, then the client shall ensure that all files are downloaded completely and accurately before replacing any local files.
+
+2. **Performance:**
+   - When performing updates, then the client shall minimize downtime to ensure a quick transition between client versions.
+
